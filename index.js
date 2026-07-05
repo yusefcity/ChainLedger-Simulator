@@ -73,4 +73,25 @@ function printBalances() {
     log("\n--- Wallet Balances ---");
 
     for (const user in accounts) {
-        log(`${us
+        log(`${user}: ${accounts[user]}`);
+    }
+}
+
+// Simulation runner
+function runSimulation() {
+    log("Starting ChainLedger Simulator...\n");
+
+    createTransaction("Alice", "Bob", 30, "TRANSFER");
+    createTransaction("Bob", "Charlie", 20, "TRANSFER");
+    createTransaction("Charlie", "Alice", 10, "TRANSFER");
+    createTransaction("Miner", "Alice", 50, "REWARD"); // new account reward
+    createTransaction("Alice", "Bob", 500, "TRANSFER"); // invalid attempt
+
+    printLedger();
+    printBalances();
+
+    log("\nSimulation completed.");
+}
+
+// Start program
+runSimulation();
